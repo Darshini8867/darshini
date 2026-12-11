@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1BCS305 Question Paper &amp; Solutions — VTU 2025 Scheme</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: #eff6ff;
+      --ans-bg: #f0fdf4;
+      --ans-border: #16a34a;
+      --ans-ink: #14532d;
+      --border: #cbd5e1;
+      --or-bg: #fef3c7;
+      --or-text: #92400e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      padding: 1.5rem 1rem 3.5rem;
+    }
+
+    .topbar {
+      max-width: 920px;
+      margin: 0 auto 1.25rem;
+      background: var(--paper);
+      padding: 0.85rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .mode-group,
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 0.48rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn.print-btn {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+
+    .btn.print-btn:hover {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    select.module-select {
+      padding: 0.48rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: #ffffff;
+      cursor: pointer;
+    }
+
+    .paper {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--paper);
+      padding: 2.25rem 2.5rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid var(--border);
+    }
+
+    .qp-header {
+      text-align: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .qp-header h1 {
+      font-size: 1.3rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-bottom: 0.2rem;
+    }
+
+    .qp-header .sub {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.7rem;
+    }
+
+    .meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem 1.25rem;
+      font-size: 0.9rem;
+      background: var(--accent-soft);
+      padding: 0.65rem 0.9rem;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+      text-align: left;
+    }
+
+    .note {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      padding: 0.65rem 0.9rem;
+      border-left: 3px solid var(--accent);
+      background: #f8fafc;
+    }
+
+    .module-section {
+      margin-top: 1.5rem;
+    }
+
+    .module-banner {
+      background: var(--ink);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.85rem;
+      border-radius: 5px;
+      margin-bottom: 1rem;
+    }
+
+    .question-block {
+      margin-bottom: 1rem;
+    }
+
+    .q-heading {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+    }
+
+    .sub-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+      background: #ffffff;
+    }
+
+    .sub-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .sub-text {
+      font-size: 0.96rem;
+    }
+
+    .marks {
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--ink);
+      font-size: 0.88rem;
+      background: #f1f5f9;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+
+    .sub-actions {
+      margin-top: 0.55rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .toggle-ans-btn {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+      border: 1px solid #86efac;
+      background: #dcfce7;
+      color: var(--ans-ink);
+      cursor: pointer;
+    }
+
+    .toggle-ans-btn:hover {
+      background: #bbf7d0;
+    }
+
+    .answer-box {
+      display: none;
+      margin-top: 0.75rem;
+      padding: 0.9rem 1rem;
+      background: var(--ans-bg);
+      border-left: 4px solid var(--ans-border);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      color: var(--ink);
+    }
+
+    .answer-box.visible {
+      display: block;
+    }
+
+    .answer-box h4 {
+      color: var(--ans-ink);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.35rem;
+    }
+
+    .answer-box p,
+    .answer-box ul {
+      margin-bottom: 0.45rem;
+    }
+
+    .answer-box ul {
+      padding-left: 1.2rem;
+    }
+
+    .answer-box li {
+      margin-bottom: 0.25rem;
+    }
+
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.75rem 0.9rem;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.83rem;
+      line-height: 1.45;
+      margin: 0.45rem 0;
+      font-family: Consolas, Monaco, "Courier New", monospace;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.88em;
+      background: #f1f5f9;
+      padding: 0.08rem 0.3rem;
+      border-radius: 3px;
+    }
+
+    pre code {
+      background: transparent;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    .or-divider {
+      text-align: center;
+      margin: 0.9rem 0;
+    }
+
+    .or-divider span {
+      display: inline-block;
+      background: var(--or-bg);
+      color: var(--or-text);
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      padding: 0.2rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid #fde68a;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+
+      .topbar,
+      .sub-actions {
+        display: none;
+      }
+
+      .paper {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+
+      .sub-item {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="mode-group">
+      <button type="button" class="btn active" id="btn-qp-only">Question Paper Only</button>
+      <button type="button" class="btn" id="btn-show-all">Show All Answers</button>
+      <button type="button" class="btn" id="btn-hide-all">Hide All Answers</button>
+    </div>
+
+    <div class="filter-group">
+      <select class="module-select" id="module-filter" aria-label="Filter by Module">
+        <option value="all">All Modules (1–5)</option>
+        <option value="1">Module 1</option>
+        <option value="2">Module 2</option>
+        <option value="3">Module 3</option>
+        <option value="4">Module 4</option>
+        <option value="5">Module 5</option>
+      </select>
+      <button type="button" class="btn print-btn" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <main class="paper">
+    <header class="qp-header">
+      <h1>Visvesvaraya Technological University, Belagavi</h1>
+      <div class="sub">Model Question Paper with Answers — 2025 Scheme (3rd Semester)</div>
+      <div class="meta-grid">
+        <div><strong>Course:</strong> Data Structures and Applications</div>
+        <div><strong>Course Code:</strong> <code>1BCS305</code></div>
+        <div><strong>Max. Marks:</strong> 100 <em>(Scaled to 50 in SEE)</em></div>
+        <div><strong>Duration:</strong> 3 Hours</div>
+      </div>
+    </header>
+
+    <p class="note">
+      <strong>Note:</strong> Answer <strong>five</strong> full questions, choosing <strong>one</strong> full question from each module. Click <strong>Show Answer</strong> on any sub-question or use the top toolbar to reveal all solutions.
+    </p>
+
+    <div id="paper-content"></div>
+  </main>
+
+  <script>
+    const examData = [
+      {
+        module: 1,
+        title: "Module – 1",
+        questions: [
+          {
+            qno: "Q1.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(06 Marks)",
+                question: "Classify data structures into primitive and non-primitive types with suitable examples. Explain dynamic memory allocation in C using <code>malloc()</code>, <code>calloc()</code>, <code>realloc()</code>, and <code>free()</code>.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <ul>
+                    <li><strong>Primitive Data Structures:</strong> Basic built-in types directly supported by hardware/compiler—<code>int</code>, <code>float</code>, <code>char</code>, <code>double</code>, pointers.</li>
+                    <li><strong>Non-Primitive Data Structures:</strong> Built from primitive types to organize groups of data.
+                      <ul>
+                        <li><em>Linear:</em> Arrays, Stacks, Queues, Linked Lists.</li>
+                        <li><em>Non-Linear:</em> Trees, Graphs.</li>
+                      </ul>
+                    </li>
+                    <li><code>malloc(size)</code>: Allocates <code>size</code> uninitialized bytes on the heap; returns <code>void*</code> (or <code>NULL</code> on failure).</li>
+                    <li><code>calloc(n, size)</code>: Allocates contiguous memory for <code>n</code> elements of <code>size</code> bytes and initializes all bits to zero.</li>
+                    <li><code>realloc(ptr, new_size)</code>: Resizes previously allocated block pointed to by <code>ptr</code> (preserving existing data up to the smaller size).</li>
+                    <li><code>free(ptr)</code>: Releases dynamically allocated memory back to the heap to prevent memory leaks.</li>
+                  </ul>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(08 Marks)",
+                question: "Explain how polynomials can be represented using an array of structures in C. Write a C function to add two polynomials.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Each non-zero term of a polynomial (such as <code>3x<sup>4</sup> + 2x<sup>2</sup> + 5</code>) is stored as a struct containing <code>coeff</code> and <code>exp</code>, typically ordered by decreasing exponent.</p>
+                  <pre><code>typedef struct {
+    int coeff;
+    int exp;
+} Term;
+
+int addPoly(Term a[], int nA, Term b[], int nB, Term res[]) {
+    int i = 0, j = 0, k = 0;
+    while (i &lt; nA &amp;&amp; j &lt; nB) {
+        if (a[i].exp == b[j].exp) {
+            int sum = a[i].coeff + b[j].coeff;
+            if (sum != 0) {
+                res[k].coeff = sum;
+                res[k].exp = a[i].exp;
+                k++;
+            }
+            i++; j++;
+        } else if (a[i].exp &gt; b[j].exp) {
+            res[k++] = a[i++];
+        } else {
+            res[k++] = b[j++];
+        }
+    }
+    while (i &lt; nA) res[k++] = a[i++];
+    while (j &lt; nB) res[k++] = b[j++];
+    return k; // number of terms in res
+}</code></pre>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(06 Marks)",
+                question: "Represent a given sparse matrix in triplet form and explain the transpose operation with an example.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>A sparse matrix (mostly zeros) is stored compactly as a list of triples <code>(row, col, value)</code>, with row 0 holding <code>(total_rows, total_cols, non_zero_count)</code>.</p>
+                  <p><strong>Transpose:</strong> Swap <code>row</code> and <code>col</code> of every non-zero entry and sort the triples in row-major order of the transposed matrix. A <code>3 &times; 4</code> matrix with 3 non-zeros becomes a <code>4 &times; 3</code> matrix with its <code>(row, col)</code> pairs swapped.</p>
+                `
+              }
+            ]
+          },
+          {
+            isOr: true
+          },
+          {
+            qno: "Q2.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(06 Marks)",
+                question: "Differentiate between structures and unions in C with syntax and memory layout examples.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <ul>
+                    <li><strong>Memory Allocation:</strong> A <code>struct</code> allocates separate memory for each member (at least the sum of member sizes plus padding). A <code>union</code> shares a single memory block sized to its largest member.</li>
+                    <li><strong>Simultaneous Storage:</strong> All members of a <code>struct</code> hold distinct values simultaneously; writing to one member of a <code>union</code> overwrites the shared space.</li>
+                  </ul>
+                  <pre><code>struct S { int i; char c; }; // ~8 bytes (i and c have separate offsets)
+union  U { int i; char c; }; // 4 bytes (i and c share offset 0)</code></pre>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(06 Marks)",
+                question: "Write a C program using dynamically allocated 1D/2D arrays to read and display matrix elements safely.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <pre><code>#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(void) {
+    int r, c;
+    if (scanf("%d %d", &amp;r, &amp;c) != 2 || r &lt;= 0 || c &lt;= 0) return 1;
+
+    int **mat = malloc((size_t)r * sizeof(int *));
+    if (!mat) return 1;
+
+    for (int i = 0; i &lt; r; i++) {
+        mat[i] = malloc((size_t)c * sizeof(int));
+        if (!mat[i]) return 1;
+        for (int j = 0; j &lt; c; j++) {
+            scanf("%d", &amp;mat[i][j]);
+        }
+    }
+
+    for (int i = 0; i &lt; r; i++) {
+        for (int j = 0; j &lt; c; j++) {
+            printf("%d ", mat[i][j]);
+        }
+        printf("\\n");
+        free(mat[i]);
+    }
+    free(mat);
+    return 0;
+}</code></pre>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(08 Marks)",
+                question: "Explain the fast transpose algorithm for a sparse matrix and trace its time complexity.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Fast transpose places elements directly into their transposed positions in a single pass over the original triples using two helper arrays: <code>row_terms[col]</code> (count of non-zeros in each column of original matrix) and <code>starting_pos[col]</code> (starting index in output array).</p>
+                  <p><strong>Time Complexity:</strong> <code>O(columns + num_terms)</code>, which is optimal for sparse matrices compared to <code>O(columns &times; num_terms)</code> for simple transpose.</p>
+                `
+              }
+            ]
+          }
+        ]
+      },
+      {
+        module: 2,
+        title: "Module – 2",
+        questions: [
+          {
+            qno: "Q3.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(07 Marks)",
+                question: "Define a stack. Write C routines for <code>push()</code>, <code>pop()</code>, and <code>display()</code> using a static array, handling stack overflow and underflow.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>A <strong>stack</strong> is a linear Last-In, First-Out (LIFO) data structure where insertions and deletions occur at one end called <code>top</code>.</p>
+                  <pre><code>#define MAX 100
+int stack[MAX], top = -1;
+
+void push(int x) {
+    if (top == MAX - 1) { printf("Stack Overflow\\n"); return; }
+    stack[++top] = x;
+}
+
+int pop(void) {
+    if (top == -1) { printf("Stack Underflow\\n"); return -1; }
+    return stack[top--];
+}
+
+void display(void) {
+    if (top == -1) { printf("Stack is empty\\n"); return; }
+    for (int i = top; i &gt;= 0; i--) printf("%d ", stack[i]);
+    printf("\\n");
+}</code></pre>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(07 Marks)",
+                question: "Convert the infix expression <code>(A + B * C - (D / E ^ F) * G) * H</code> to postfix notation step by step using a stack.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Operator precedence (highest to lowest): <code>^</code> (right-associative) &gt; <code>*</code>, <code>/</code> (left-associative) &gt; <code>+</code>, <code>-</code> (left-associative).</p>
+                  <p><strong>Postfix Result:</strong> <code>ABC*+DEF^/G*-H*</code></p>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(06 Marks)",
+                question: "Write an algorithm/C function to evaluate a postfix expression and trace it on a sample numeric postfix string.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Scan tokens left to right: push operands onto a stack; when an operator appears, pop operand2 then operand1, apply <code>operand1 &lt;op&gt; operand2</code>, and push the result. For <code>2 3 + 4 *</code>: push 2, push 3 &rarr; pop 3, 2, push 5 &rarr; push 4 &rarr; pop 4, 5, push <code>20</code>.</p>
+                `
+              }
+            ]
+          },
+          {
+            isOr: true
+          },
+          {
+            qno: "Q4.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(06 Marks)",
+                question: "Explain how stacks can be implemented using dynamic arrays when capacity needs to grow.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Maintain a pointer to heap memory, current <code>top</code> index, and current <code>capacity</code>. When <code>top == capacity - 1</code>, reallocate (typically doubling <code>capacity</code>) via <code>realloc()</code> and update <code>capacity</code>, achieving <code>O(1)</code> amortized <code>push</code> time.</p>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(08 Marks)",
+                question: "Define a linear queue. Write C functions for <code>enqueue()</code>, <code>dequeue()</code>, and <code>display()</code> using an array, and explain the drawbacks of a simple linear queue.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>A <strong>linear queue</strong> is a First-In, First-Out (FIFO) structure with insertion at <code>rear</code> and removal from <code>front</code>.</p>
+                  <p><strong>Drawback:</strong> Once <code>rear == MAX - 1</code>, no new elements can be enqueued even if elements have been dequeued from the front, wasting array slots.</p>
+                  <pre><code>int q[MAX], front = -1, rear = -1;
+
+void enqueue(int x) {
+    if (rear == MAX - 1) { printf("Queue Full\\n"); return; }
+    if (front == -1) front = 0;
+    q[++rear] = x;
+}
+
+int dequeue(void) {
+    if (front == -1 || front &gt; rear) { printf("Queue Empty\\n"); return -1; }
+    return q[front++];
+}</code></pre>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(06 Marks)",
+                question: "Trace postfix evaluation for <code>6 2 3 + - 3 8 2 / + * 2 ^ 3 +</code> showing stack contents at each step.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <ul>
+                    <li><code>6 2 3 + -</code> &rarr; <code>2+3=5</code>, <code>6-5=1</code> (stack: <code>[1]</code>)</li>
+                    <li><code>3 8 2 / +</code> &rarr; <code>8/2=4</code>, <code>3+4=7</code>; multiply <code>1 * 7 = 7</code> (stack: <code>[7]</code>)</li>
+                    <li><code>2 ^ 3 +</code> &rarr; <code>7<sup>2</sup> = 49</code>, plus <code>3</code> = <strong><code>52</code></strong>.</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+      {
+        module: 3,
+        title: "Module – 3",
+        questions: [
+          {
+            qno: "Q5.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(08 Marks)",
+                question: "Explain a circular queue using dynamic arrays. Write C functions for insertion and deletion with wrap-around index logic.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Indices wrap around using modulo arithmetic: <code>idx = (idx + 1) % capacity</code>. If full (<code>count == capacity</code>), resize the array and unwrap elements in order from <code>front</code>.</p>
+                  <pre><code>// Enqueue: rear = (rear + 1) % cap; q[rear] = x; count++;
+// Dequeue: x = q[front]; front = (front + 1) % cap; count--;</code></pre>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(08 Marks)",
+                question: "Write C functions for a Singly Linked List (SLL) supporting: (i) insertion at front, (ii) deletion of a node with a given key, and (iii) display of all nodes.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <pre><code>typedef struct Node { int data; struct Node *next; } Node;
+
+Node* insertFront(Node *head, int val) {
+    Node *n = malloc(sizeof(Node));
+    n-&gt;data = val; n-&gt;next = head;
+    return n;
+}
+
+Node* deleteKey(Node *head, int key) {
+    Node *curr = head, *prev = NULL;
+    while (curr &amp;&amp; curr-&gt;data != key) { prev = curr; curr = curr-&gt;next; }
+    if (!curr) return head;
+    if (!prev) head = curr-&gt;next;
+    else prev-&gt;next = curr-&gt;next;
+    free(curr);
+    return head;
+}
+
+void display(Node *head) {
+    for (Node *p = head; p; p = p-&gt;next) printf("%d -&gt; ", p-&gt;data);
+    printf("NULL\\n");
+}</code></pre>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(04 Marks)",
+                question: "Explain how multiple stacks can be maintained efficiently in a single array.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Divide a single array of size <code>N</code> into <code>m</code> segments (or let two stacks grow inward from index <code>0</code> and <code>N - 1</code>). Overflow happens only when the total elements across all stacks reach <code>N</code> (or when adjacent boundaries meet), improving space utilization over fixed rigid splits.</p>
+                `
+              }
+            ]
+          },
+          {
+            isOr: true
+          },
+          {
+            qno: "Q6.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(08 Marks)",
+                question: "Implement linked stack and linked queue operations (<code>push</code>, <code>pop</code>, <code>enqueue</code>, <code>dequeue</code>) using singly linked lists in C.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p><strong>Linked Stack:</strong> <code>push</code> and <code>pop</code> both operate at <code>top</code> (head) in <code>O(1)</code> time.<br/>
+                  <strong>Linked Queue:</strong> Maintain <code>front</code> and <code>rear</code> pointers; <code>enqueue</code> appends at <code>rear</code> and <code>dequeue</code> removes from <code>front</code>, both in <code>O(1)</code> time.</p>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(08 Marks)",
+                question: "Explain a Doubly Linked List (DLL) with its node structure. Write C functions to insert a node at a specified position and delete a node from the rear.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Each DLL node stores <code>prev</code>, <code>data</code>, and <code>next</code> pointers, allowing bidirectional traversal and easier deletion when a pointer to the node is given.</p>
+                  <pre><code>typedef struct DNode { int data; struct DNode *prev, *next; } DNode;
+
+DNode* deleteRear(DNode *head) {
+    if (!head) return NULL;
+    if (!head-&gt;next) { free(head); return NULL; }
+    DNode *curr = head;
+    while (curr-&gt;next) curr = curr-&gt;next;
+    curr-&gt;prev-&gt;next = NULL;
+    free(curr);
+    return head;
+}</code></pre>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(04 Marks)",
+                question: "Discuss linked list representation of a sparse matrix and compare it with array representation.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Each non-zero entry is a node containing <code>(row, col, val, right, down)</code> linked across rows and columns. Linked representation grows/shrinks dynamically without pre-allocating a fixed triple array, though pointers add memory overhead and slower cache locality than contiguous arrays.</p>
+                `
+              }
+            ]
+          }
+        ]
+      },
+      {
+        module: 4,
+        title: "Module – 4",
+        questions: [
+          {
+            qno: "Q7.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(07 Marks)",
+                question: "Define a binary tree. State and illustrate key properties of binary trees (max nodes at level <em>l</em>, max nodes in height <em>h</em>, relation between leaf and degree-2 nodes).",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <ul>
+                    <li><strong>Binary Tree:</strong> Hierarchical structure where each node has at most two children (left and right).</li>
+                    <li><strong>Max nodes at level <code>l</code></strong> (root at level 0): <code>2<sup>l</sup></code>.</li>
+                    <li><strong>Max nodes in binary tree of height <code>h</code></strong> (single root has height 0): <code>2<sup>h+1</sup> - 1</code>.</li>
+                    <li><strong>Leaf vs. Degree-2 nodes:</strong> In any non-empty binary tree, number of leaf nodes (degree 0) equals <code>n<sub>2</sub> + 1</code>, where <code>n<sub>2</sub></code> is the number of degree-2 nodes.</li>
+                  </ul>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(07 Marks)",
+                question: "Construct a binary tree from given traversal orders and write recursive C functions for Preorder, Inorder, and Postorder traversals.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Preorder gives the root first; locate that root in Inorder to split left and right subtrees, then recurse. Postorder gives the root last.</p>
+                  <pre><code>void preorder(TNode *r)  { if (!r) return; printf("%d ", r-&gt;d); preorder(r-&gt;l); preorder(r-&gt;r); }
+void inorder(TNode *r)   { if (!r) return; inorder(r-&gt;l); printf("%d ", r-&gt;d); inorder(r-&gt;r); }
+void postorder(TNode *r) { if (!r) return; postorder(r-&gt;l); postorder(r-&gt;r); printf("%d ", r-&gt;d); }</code></pre>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(06 Marks)",
+                question: "Explain threaded binary trees (single and double threaded) and state their advantages over standard binary trees.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Null child pointers in a binary tree are replaced with <strong>threads</strong> pointing to the inorder predecessor (left) or inorder successor (right). Advantages: traversal without recursion or an explicit stack, and faster successor/predecessor navigation.</p>
+                `
+              }
+            ]
+          },
+          {
+            isOr: true
+          },
+          {
+            qno: "Q8.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(06 Marks)",
+                question: "Show array and linked representations of a binary tree with a clear diagram and example.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p><strong>Array (1-indexed):</strong> Root at index <code>1</code>; left child at <code>2i</code>, right child at <code>2i + 1</code> (works best for complete/full trees; skewed trees waste space).<br/>
+                  <strong>Linked:</strong> Nodes hold <code>data</code>, <code>left</code> pointer, and <code>right</code> pointer allocated dynamically.</p>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(08 Marks)",
+                question: "Define a Binary Search Tree (BST). Insert the keys <code>45, 15, 79, 90, 10, 55, 12, 20, 50</code> into an initially empty BST and write a C function to search for a key.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>In a <strong>BST</strong>, all keys in the left subtree are smaller than the node's key and all keys in the right subtree are larger.</p>
+                  <p><strong>Insertion trace:</strong> <code>45</code> (root) &rarr; <code>15</code> (left of 45) &rarr; <code>79</code> (right of 45) &rarr; <code>90</code> (right of 79) &rarr; <code>10</code> (left of 15) &rarr; <code>55</code> (left of 79) &rarr; <code>12</code> (right of 10) &rarr; <code>20</code> (right of 15) &rarr; <code>50</code> (left of 55).</p>
+                  <pre><code>TNode* searchBST(TNode *root, int key) {
+    if (!root || root-&gt;data == key) return root;
+    return (key &lt; root-&gt;data) ? searchBST(root-&gt;left, key) : searchBST(root-&gt;right, key);
+}</code></pre>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(06 Marks)",
+                question: "Explain the three cases of deleting a node from a BST and discuss counting distinct binary trees using Catalan numbers.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <ul>
+                    <li><strong>Deletion cases:</strong> (1) Leaf node: free directly; (2) One child: link parent to that child and free; (3) Two children: replace value with inorder successor (smallest in right subtree) or predecessor, then delete that successor/predecessor node.</li>
+                    <li><strong>Catalan number:</strong> Number of distinct binary trees with <code>n</code> nodes is <code>C<sub>n</sub> = (2n)! / ((n + 1)! n!)</code>.</li>
+                  </ul>
+                `
+              }
+            ]
+          }
+        ]
+      },
+      {
+        module: 5,
+        title: "Module – 5",
+        questions: [
+          {
+            qno: "Q9.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(06 Marks)",
+                question: "Define the Graph Abstract Data Type (ADT). Represent a given graph using an adjacency matrix and adjacency list.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>A <strong>Graph ADT</strong> consists of a set of vertices <code>V</code> and edges <code>E</code> with operations such as insert/delete vertex or edge, adjacent vertices, and traversal. An <strong>adjacency matrix</strong> uses a <code>V &times; V</code> table (<code>O(1)</code> edge lookup, <code>O(V<sup>2</sup>)</code> space); an <strong>adjacency list</strong> stores neighbor lists per vertex (<code>O(V + E)</code> space).</p>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(08 Marks)",
+                question: "Write algorithms/C functions for Breadth-First Search (BFS) and Depth-First Search (DFS) traversals and trace both on a sample graph.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p><strong>BFS</strong> explores level by level using a <strong>queue</strong> and a <code>visited</code> array; <strong>DFS</strong> explores as deep as possible along each branch before backtracking using <strong>recursion or a stack</strong>. Both run in <code>O(V + E)</code> time.</p>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(06 Marks)",
+                question: "Explain static hashing and common collision resolution techniques (linear probing, quadratic probing, chaining).",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p><strong>Static hashing</strong> uses a fixed table size and hash function (e.g., <code>h(k) = k mod m</code>). When two keys map to the same slot (collision):</p>
+                  <ul>
+                    <li><strong>Linear probing:</strong> Check <code>(h(k) + i) mod m</code> (causes primary clustering).</li>
+                    <li><strong>Quadratic probing:</strong> Check <code>(h(k) + c<sub>1</sub>i + c<sub>2</sub>i<sup>2</sup>) mod m</code> (reduces primary clustering).</li>
+                    <li><strong>Chaining:</strong> Store a linked list/bucket of colliding keys at each slot.</li>
+                  </ul>
+                `
+              }
+            ]
+          },
+          {
+            isOr: true
+          },
+          {
+            qno: "Q10.",
+            subs: [
+              {
+                label: "a.",
+                marks: "(06 Marks)",
+                question: "Compare static hashing and dynamic hashing (such as extendible/linear hashing).",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>Static hashing has a fixed bucket count, leading to degradation or overflow when data grows unpredictably. Dynamic hashing (extendible or linear hashing) expands/contracts buckets incrementally as load changes, avoiding full-table rehashes at the cost of directory or bucket-splitting logic.</p>
+                `
+              },
+              {
+                label: "b.",
+                marks: "(06 Marks)",
+                question: "Explain single-ended and double-ended priority queues with suitable applications.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p>A <strong>single-ended priority queue</strong> (min-heap or max-heap) removes either the smallest or largest priority element first (used in CPU scheduling, Dijkstra's shortest path). A <strong>double-ended priority queue (DEPQ)</strong> supports efficient removal of both minimum and maximum elements (used in simulation event queues and load balancing).</p>
+                `
+              },
+              {
+                label: "c.",
+                marks: "(08 Marks)",
+                question: "Define a Leftist Tree (min/max leftist tree), explain the leftist property and null path length, and illustrate leftist tree meld/merge.",
+                answerHtml: `
+                  <h4>Answer</h4>
+                  <p><strong>Null Path Length (<code>npl</code>):</strong> Shortest path length from a node to a descendant with fewer than two children (<code>0</code> for nodes with 0 or 1 child; <code>-1</code> for null).<br/>
+                  <strong>Leftist Property:</strong> For every node, <code>npl(left) &ge; npl(right)</code>.<br/>
+                  <strong>Meld:</strong> Recursively merge the right subtree of the root with smaller key into the other heap, swap left/right children if <code>npl(left) &lt; npl(right)</code>, and update <code>npl</code> in <code>O(log n)</code> time.</p>
+                `
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const paperContent = document.getElementById("paper-content");
+    const moduleFilter = document.getElementById("module-filter");
+    const btnQpOnly = document.getElementById("btn-qp-only");
+    const btnShowAll = document.getElementById("btn-show-all");
+    const btnHideAll = document.getElementById("btn-hide-all");
+
+    function renderPaper() {
+      const selectedMod = moduleFilter.value;
+      paperContent.innerHTML = "";
+
+      examData
+        .filter((mod) => selectedMod === "all" || String(mod.module) === selectedMod)
+        .forEach((mod) => {
+          const section = document.createElement("div");
+          section.className = "module-section";
+
+          const banner = document.createElement("div");
+          banner.className = "module-banner";
+          banner.textContent = mod.title;
+          section.appendChild(banner);
+
+          mod.questions.forEach((q) => {
+            if (q.isOr) {
+              const orDiv = document.createElement("div");
+              orDiv.className = "or-divider";
+              orDiv.innerHTML = "<span>OR</span>";
+              section.appendChild(orDiv);
+              return;
+            }
+
+            const qBlock = document.createElement("section");
+            qBlock.className = "question-block";
+
+            const qHeading = document.createElement("div");
+            qHeading.className = "q-heading";
+            qHeading.textContent = q.qno;
+            qBlock.appendChild(qHeading);
+
+            q.subs.forEach((sub) => {
+              const item = document.createElement("div");
+              item.className = "sub-item";
+
+              const top = document.createElement("div");
+              top.className = "sub-top";
+
+              const textDiv = document.createElement("div");
+              textDiv.className = "sub-text";
+              textDiv.innerHTML = `<strong>${sub.label}</strong> ${sub.question}`;
+
+              const marksSpan = document.createElement("span");
+              marksSpan.className = "marks";
+              marksSpan.textContent = sub.marks;
+
+              top.appendChild(textDiv);
+              top.appendChild(marksSpan);
+              item.appendChild(top);
+
+              const ansBox = document.createElement("div");
+              ansBox.className = "answer-box";
+              ansBox.innerHTML = sub.answerHtml;
+
+              const actions = document.createElement("div");
+              actions.className = "sub-actions";
+
+              const toggleBtn = document.createElement("button");
+              toggleBtn.type = "button";
+              toggleBtn.className = "toggle-ans-btn";
+              toggleBtn.textContent = "Show Answer";
+              toggleBtn.addEventListener("click", () => {
+                const isOpen = ansBox.classList.toggle("visible");
+                toggleBtn.textContent = isOpen ? "Hide Answer" : "Show Answer";
+                syncToolbarState();
+              });
+
+              actions.appendChild(toggleBtn);
+              item.appendChild(actions);
+              item.appendChild(ansBox);
+              qBlock.appendChild(item);
+            });
+
+            section.appendChild(qBlock);
+          });
+
+          paperContent.appendChild(section);
+        });
+
+      syncToolbarState();
+    }
+
+    function setAllAnswers(visible) {
+      const boxes = document.querySelectorAll(".answer-box");
+      const btns = document.querySelectorAll(".toggle-ans-btn");
+      boxes.forEach((b) => b.classList.toggle("visible", visible));
+      btns.forEach((btn) => {
+        btn.textContent = visible ? "Hide Answer" : "Show Answer";
+      });
+      syncToolbarState();
+    }
+
+    function syncToolbarState() {
+      const boxes = [...document.querySelectorAll(".answer-box")];
+      if (!boxes.length) return;
+      const visibleCount = boxes.filter((b) => b.classList.contains("visible")).length;
+      btnQpOnly.classList.toggle("active", visibleCount === 0);
+      btnShowAll.classList.toggle("active", visibleCount === boxes.length);
+      btnHideAll.classList.remove("active");
+    }
+
+    btnQpOnly.addEventListener("click", () => setAllAnswers(false));
+    btnShowAll.addEventListener("click", () => setAllAnswers(true));
+    btnHideAll.addEventListener("click", () => {
+      setAllAnswers(false);
+      btnQpOnly.classList.remove("active");
+      btnHideAll.classList.add("active");
+    });
+    moduleFilter.addEventListener("change", renderPaper);
+
+    renderPaper();
+  </script>
+</body>
+</html>
